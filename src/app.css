@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette — deep engineering-console ink, not the generic cream/serif
+     or black/neon defaults. Teal is the primary accent (echoes the
+     Azure/registry world he actually builds in); amber is reserved for
+     status + data emphasis only, so it stays a genuine signal. */
+  --color-ink: #0a0f1a;
+  --color-ink-soft: #0d1424;
+  --color-surface: #121a2c;
+  --color-surface-2: #182238;
+  --color-border: #253352;
+  --color-border-soft: #1b2740;
+  --color-teal: #45d6bb;
+  --color-teal-soft: #45d6bb1a;
+  --color-amber: #e7a53d;
+  --color-amber-soft: #e7a53d1a;
+  --color-text: #e8edf6;
+  --color-muted: #8d98b0;
+  --color-muted-2: #5d6883;
+
+  --font-display: "Space Grotesk", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Consolas", monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    background-image:
+      radial-gradient(ellipse 60% 40% at 15% 0%, rgba(69, 214, 187, 0.07), transparent),
+      radial-gradient(ellipse 50% 35% at 100% 10%, rgba(231, 165, 61, 0.05), transparent);
+  }
+
+  ::selection {
+    background-color: var(--color-teal);
+    color: var(--color-ink);
+  }
+
+  /* visible keyboard focus everywhere, no exceptions */
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    font-family: var(--font-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    color: var(--color-teal);
+  }
+
+  .section-id {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--color-muted-2);
+    letter-spacing: 0.08em;
+  }
+}
+
+/* scroll-reveal utility, driven by the `reveal` action */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+[data-reveal="in"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
